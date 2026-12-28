@@ -34,7 +34,7 @@ export default function FacebookAdPage() {
       const data = await response.json();
       if (data.error) { setError(data.error); }
       else { setAnalysis(data.result); }
-    } catch (err) { setError("Something went wrong. Please try again."); }
+    } catch { setError("Something went wrong. Please try again."); }
     finally { setLoading(false); }
   }
 

@@ -193,8 +193,8 @@ export default function LandingPage() {
               </div>
               <div className="border-t border-slate-800 pt-4">
                 <div className="text-slate-500 text-xs mb-2 font-semibold tracking-wider">JARVIS REWROTE THE HEADLINE AS:</div>
-                <p className="text-white font-bold text-lg">"Nahanap Ko Na Ulit Ang Sarili Ko — 20 Minuto Lang Sa Umaga, Sa Loob Ng 30 Araw"</p>
-                <p className="text-slate-500 text-xs mt-1">Translation: "I Found Myself Again — Just 20 Minutes A Morning, In 30 Days"</p>
+                <p className="text-white font-bold text-lg">&quot;Nahanap Ko Na Ulit Ang Sarili Ko — 20 Minuto Lang Sa Umaga, Sa Loob Ng 30 Araw&quot;</p>
+                <p className="text-slate-500 text-xs mt-1">Translation: &quot;I Found Myself Again — Just 20 Minutes A Morning, In 30 Days&quot;</p>
               </div>
             </div>
           </div>
@@ -211,8 +211,8 @@ export default function LandingPage() {
               </div>
               <div className="border-t border-slate-800 pt-4">
                 <div className="text-slate-500 text-xs mb-2 font-semibold tracking-wider">JARVIS REWROTE THE AD AS:</div>
-                <p className="text-white font-bold text-base mb-2">"Nagsimula siyang pumayat nang hindi tumigil sa kanin — 30 araw lang."</p>
-                <p className="text-slate-400 text-sm leading-relaxed">"Kilala mo ba ang pakiramdam na tumingin ka sa salamin at para kang nakakita ng ibang tao — hindi ka na siya, pero hindi ka rin fully ikaw ngayon?"</p>
+                <p className="text-white font-bold text-base mb-2">&quot;Nagsimula siyang pumayat nang hindi tumigil sa kanin — 30 araw lang.&quot;</p>
+                <p className="text-slate-400 text-sm leading-relaxed">&quot;Kilala mo ba ang pakiramdam na tumingin ka sa salamin at para kang nakakita ng ibang tao — hindi ka na siya, pero hindi ka rin fully ikaw ngayon?&quot;</p>
               </div>
             </div>
           </div>
@@ -225,7 +225,7 @@ export default function LandingPage() {
             <div className="p-6 space-y-4">
               <div className="flex gap-3">
                 <div className="bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded whitespace-nowrap mt-1">THEIR WEAKNESS</div>
-                <p className="text-slate-300 text-sm leading-relaxed">Zero identity — the ad speaks to <span className="text-purple-400 font-semibold">"women"</span> not to a Filipino mother carrying the specific weight of her culture, her family, and her role.</p>
+                <p className="text-slate-300 text-sm leading-relaxed">Zero identity — the ad speaks to <span className="text-purple-400 font-semibold">&quot;women&quot;</span> not to a Filipino mother carrying the specific weight of her culture, her family, and her role.</p>
               </div>
               <div className="flex gap-3">
                 <div className="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded whitespace-nowrap mt-1">YOUR WINNING MOVE</div>
@@ -233,7 +233,7 @@ export default function LandingPage() {
               </div>
               <div className="border-t border-slate-800 pt-4">
                 <div className="text-slate-500 text-xs mb-2 font-semibold tracking-wider">JARVIS COUNTER-AD CLOSING LINE:</div>
-                <p className="text-white font-bold text-base italic">"She is not joining 50,000 faceless women. She is coming home."</p>
+                <p className="text-white font-bold text-base italic">&quot;She is not joining 50,000 faceless women. She is coming home.&quot;</p>
               </div>
             </div>
           </div>

@@ -16,7 +16,6 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body style={{ fontFamily: "'Noto Sans', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans Arabic', Arial, sans-serif" }}>
         {children}

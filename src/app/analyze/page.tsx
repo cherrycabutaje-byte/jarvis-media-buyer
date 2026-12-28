@@ -4,6 +4,14 @@ import ReactMarkdown from "react-markdown";
 import jsPDF from "jspdf";
 import Link from "next/link";
 
+const loadingSteps = [
+  "Running Consumer Psychologist Analysis...",
+  "Running Media Buyer Analysis...",
+  "Running Growth Strategist Analysis...",
+  "Running Offer Strategist Analysis...",
+  "JARVIS is synthesizing all expert findings...",
+];
+
 function splitVerdictAndReport(text: string) {
   const verdictMatch = text.match(/(## JARVIS VERDICT[\s\S]*?---\n)([\s\S]*)/);
   if (verdictMatch) {
@@ -27,18 +35,10 @@ export default function AnalyzePage() {
   const [emailLoading, setEmailLoading] = useState(false);
   const [mode, setMode] = useState("full");
 
-  const loadingSteps = [
-    "Running Consumer Psychologist Analysis...",
-    "Running Media Buyer Analysis...",
-    "Running Growth Strategist Analysis...",
-    "Running Offer Strategist Analysis...",
-    "JARVIS is synthesizing all expert findings...",
-  ];
-
   useEffect(() => {
-    if (!loading) { setLoadingStep(0); return; }
+    if (!loading) return;
+
     let step = 0;
-    setLoadingStep(0);
     function advance() {
       step += 1;
       if (step < loadingSteps.length) {
@@ -64,13 +64,14 @@ export default function AnalyzePage() {
       const data = await response.json();
       if (data.error) { setError(data.error); }
       else { setInput(data.content); setFetchMessage("Page fetched successfully!"); setActiveTab("paste"); }
-    } catch (err) { setError("Failed to fetch. Please paste content manually."); }
+    } catch { setError("Failed to fetch. Please paste content manually."); }
     finally { setFetching(false); }
   }
 
   async function analyze() {
     if (!input.trim()) return;
     try {
+      setLoadingStep(0);
       setLoading(true); setError(""); setAnalysis("");
       const response = await fetch("/api/analyze", {
         method: "POST",
@@ -80,7 +81,7 @@ export default function AnalyzePage() {
       const data = await response.json();
       if (data.error) { setError(data.error); }
       else { setAnalysis(data.result); }
-    } catch (err) { setError("Something went wrong. Please try again."); }
+    } catch { setError("Something went wrong. Please try again."); }
     finally { setLoading(false); }
   }
 
@@ -95,7 +96,7 @@ export default function AnalyzePage() {
       });
       const data = await response.json();
       if (data.success) { setEmailSubmitted(true); downloadPDF(); }
-    } catch (err) { downloadPDF(); }
+    } catch { downloadPDF(); }
     finally { setEmailLoading(false); }
   }
 

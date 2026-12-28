@@ -61,10 +61,10 @@ export async function updateDisplayName(
  * future, separately-approved migration that adds an avatar_url
  * column to profiles - Database Version 1.0 remains frozen until then.
  */
-export async function updateAvatarUrl(
-  _userId: string,
-  _avatarUrl: string
-): Promise<RepositoryResult<Profile>> {
+export const updateAvatarUrl: (
+  userId: string,
+  avatarUrl: string,
+) => Promise<RepositoryResult<Profile>> = async () => {
   throw new Error(
     'updateAvatarUrl is not yet supported: profiles has no avatar_url column in the current frozen schema (Database Version 1.0). This requires a future, approved migration first.'
   )

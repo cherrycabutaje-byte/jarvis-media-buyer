@@ -1,6 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import { facebookAdExpertPrompt } from "@/lib/brains/facebookAdExpert";
 
 const client = new Anthropic();
 

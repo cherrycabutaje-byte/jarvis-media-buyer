@@ -40,7 +40,7 @@ export async function createWorkspaceAction(name: string): Promise<CreateWorkspa
     return { success: false, data: null, error: "Workspace name is required." }
   }
 
-  const result = await createWorkspace(trimmedName, userData.user.id)
+  const result = await createWorkspace(trimmedName)
 
   if (result.error) {
     return { success: false, data: null, error: result.error }

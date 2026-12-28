@@ -58,22 +58,11 @@ export async function getWorkspacesForUser(userId: string): Promise<RepositoryRe
  * - Atomicity: the database function executes both inserts as one
  *   transaction. If either fails, both roll back - guaranteed by
  *   Postgres itself, not approximated by application code.
- * - Security: the function derives the owner from auth.uid() inside
- *   the database, never trusting client input for identity. The
- *   `ownerId` parameter below is therefore no longer actually used -
- *   it is accepted (for now) only to avoid changing this function's
- *   public signature and the call site in workspaceActions.ts. This
- *   is a deliberate, minimal-footprint choice for this fix; a future
- *   cleanup pass should remove this now-vestigial parameter from both
- *   this function and its caller together.
- *
- * See migration 013_workspace_bootstrap_function.sql for the full
- * architectural rationale (RLS bootstrap circular dependency between
- * workspaces and workspace_members).
+ * - Security: the database derives the owner from auth.uid(), so the caller
+ *   cannot supply the workspace owner.
  */
 export async function createWorkspace(
   name: string,
-  _ownerId: string
 ): Promise<RepositoryResult<Workspace>> {
   const supabase = await createClient()
 
@@ -122,7 +111,7 @@ export async function updateWorkspaceName(
  * separately-approved migration - Database Version 1.0 remains frozen
  * until then.
  */
-export async function archiveWorkspace(_workspaceId: string): Promise<RepositoryResult<Workspace>> {
+export const archiveWorkspace: (workspaceId: string) => Promise<RepositoryResult<Workspace>> = async () => {
   throw new Error(
     'archiveWorkspace is not yet supported: workspaces has no dedicated archive concept in the current frozen schema (Database Version 1.0). This requires a future, approved migration first.'
   )

@@ -259,7 +259,7 @@ function applySignalModifiers(
   signals: AudienceSignal[],
   business: BusinessIntelligenceObject
 ): CategoryAudienceProfile {
-  let adjusted = { ...profile };
+  const adjusted = { ...profile };
 
   // Premium pricing = more aware audience
   const isPremium = signals.some((s) => s.signal === "premium_audience");

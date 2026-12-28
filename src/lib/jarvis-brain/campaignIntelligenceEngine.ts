@@ -185,13 +185,6 @@ export function evaluateCampaignIntelligence(
   creative: IntelligenceModuleResult<CreativeStrategyObject>,
   campaign: IntelligenceModuleResult<CampaignArchitectureObject>
 ): IntelligenceModuleResult<CampaignIntelligenceObject> {
-  const businessData = business.findings;
-  const audienceData = audience.findings;
-  const competitorData = competitor.findings;
-  const offerData = offer.findings;
-  const positioningData = positioning.findings;
-  const messagingData = messaging.findings;
-  const creativeData = creative.findings;
   const campaignData = campaign.findings;
 
   const rankedVariations = rankVariationsByConfidence(campaignData.variations);
